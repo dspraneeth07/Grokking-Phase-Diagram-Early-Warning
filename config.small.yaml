@@ -1,0 +1,32 @@
+experiment: ADV-003
+mode: smoke
+device: auto
+modulus: 97
+seeds: [0]
+split_seed_offset: 1000
+max_steps: 2000
+log_every: 100
+checkpoint_every: 1000
+grokking:
+  threshold: 0.99
+  sustain: 10
+  post_grok_steps: 1000
+optimizer:
+  name: AdamW
+  lr: 0.001
+  betas: [0.9, 0.98]
+  eps: 1.0e-8
+  warmup_steps: 10
+  decay_policy: all
+transformer: {d_model: 128, n_heads: 4, d_mlp: 512}
+mlp: {width: 256}
+fourier: {top_k: 5, rise: 0.10}
+indicators: {slope_window: 500, persist: 3}
+early_stopping_baseline: {patience_steps: 500, min_relative_improvement: 0.01}
+stats: {alpha: 0.05, bootstrap: 1000, bootstrap_seed: 0}
+# Smoke test: a few small blocks that exercise every code path (full batch, minibatch, MLP, multiplication).
+blocks:
+  - {stage: B_primary,   family: transformer, operations: [add], fractions: [0.5], weight_decays: [0.0, 1.0], init_scales: [1.0]}
+  - {stage: C_operations, family: transformer, operations: [mul], fractions: [0.5], weight_decays: [1.0],      init_scales: [1.0]}
+  - {stage: E_minibatch, family: transformer, operations: [add], fractions: [0.5], weight_decays: [1.0],      init_scales: [1.0], batch_size: 512}
+  - {stage: H_mlp,       family: mlp,         operations: [add], fractions: [0.5], weight_decays: [1.0],      init_scales: [1.0]}

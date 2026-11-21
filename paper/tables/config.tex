@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Configuration of the session (from the hashed config.yaml).}
+\label{tab:config}
+\begin{tabular}{ll}
+\toprule
+Setting & Value \\
+\midrule
+Modulus $p$ & 97 (9{,}409 pairs per operation) \\
+Input & $[a, b, \mathtt{=}]$, vocabulary 98, read at $\mathtt{=}$ \\
+Transformer & 1 layer, $d = 128$, 4 heads, MLP 512, ReLU, no LayerNorm, untied; 222{,}592 parameters \\
+MLP control & one-hot $a\oplus b$ (194) $\to$ 256 $\to$ 256 $\to$ 97; 140{,}385 parameters \\
+Optimiser & AdamW, lr $0.001$, $\beta = (0.9, 0.98)$, $\epsilon = 10^{-8}$, warm-up 10, no clipping \\
+Weight decay & decoupled; all parameters (primary) \\
+Budget & 100{,}000 updates; stop 10{,}000 after sustained grokking \\
+Logging & every 100 updates on all pairs \\
+Grokking & test accuracy $\ge$ 0.99 for 10 consecutive evaluations \\
+Seeds & $s = 0..4$; split seed $1000 + s$; initialisation seed $s$ \\
+Fourier & top-5 share; alarm rise 0.1 \\
+Norm slope & trailing 500 updates; persistence 3 \\
+Train-loss stopping & patience 500, min.\ improvement 1\% \\
+Precision & strict FP32 (no TF32), deterministic kernels \\
+Hardware & RTX 5070 Ti Laptop GPU; PyTorch 2.14.0, CUDA 13.0, Python 3.14.6 \\
+\bottomrule
+\end{tabular}
+\end{table}

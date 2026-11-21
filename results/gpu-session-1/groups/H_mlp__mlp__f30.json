@@ -1,0 +1,492 @@
+{
+ "group": "H_mlp__mlp__f30",
+ "runs": {
+  "ml-add-f30-wd1-s2": {
+   "spec": {
+    "run_id": "ml-add-f30-wd1-s2",
+    "stage": "H_mlp",
+    "family": "mlp",
+    "operation": "add",
+    "seed": 2,
+    "split_seed": 1002,
+    "init_seed": 2,
+    "fraction": 0.3,
+    "weight_decay": 1.0,
+    "init_scale": 1.0,
+    "lr": 0.001,
+    "batch_size": 0,
+    "decay_policy": "all",
+    "max_steps": 100000
+   },
+   "stopped_at": 25600,
+   "reason": "post_grokking_window",
+   "sustained_grok_step": 15600,
+   "rows": 257
+  },
+  "ml-add-f30-wd1-s3": {
+   "spec": {
+    "run_id": "ml-add-f30-wd1-s3",
+    "stage": "H_mlp",
+    "family": "mlp",
+    "operation": "add",
+    "seed": 3,
+    "split_seed": 1003,
+    "init_seed": 3,
+    "fraction": 0.3,
+    "weight_decay": 1.0,
+    "init_scale": 1.0,
+    "lr": 0.001,
+    "batch_size": 0,
+    "decay_policy": "all",
+    "max_steps": 100000
+   },
+   "stopped_at": 28700,
+   "reason": "post_grokking_window",
+   "sustained_grok_step": 18700,
+   "rows": 288
+  },
+  "ml-add-f30-wd1-s0": {
+   "spec": {
+    "run_id": "ml-add-f30-wd1-s0",
+    "stage": "H_mlp",
+    "family": "mlp",
+    "operation": "add",
+    "seed": 0,
+    "split_seed": 1000,
+    "init_seed": 0,
+    "fraction": 0.3,
+    "weight_decay": 1.0,
+    "init_scale": 1.0,
+    "lr": 0.001,
+    "batch_size": 0,
+    "decay_policy": "all",
+    "max_steps": 100000
+   },
+   "stopped_at": 29700,
+   "reason": "post_grokking_window",
+   "sustained_grok_step": 19700,
+   "rows": 298
+  },
+  "ml-add-f30-wd1-s4": {
+   "spec": {
+    "run_id": "ml-add-f30-wd1-s4",
+    "stage": "H_mlp",
+    "family": "mlp",
+    "operation": "add",
+    "seed": 4,
+    "split_seed": 1004,
+    "init_seed": 4,
+    "fraction": 0.3,
+    "weight_decay": 1.0,
+    "init_scale": 1.0,
+    "lr": 0.001,
+    "batch_size": 0,
+    "decay_policy": "all",
+    "max_steps": 100000
+   },
+   "stopped_at": 32400,
+   "reason": "post_grokking_window",
+   "sustained_grok_step": 22400,
+   "rows": 325
+  },
+  "ml-add-f30-wd1-s1": {
+   "spec": {
+    "run_id": "ml-add-f30-wd1-s1",
+    "stage": "H_mlp",
+    "family": "mlp",
+    "operation": "add",
+    "seed": 1,
+    "split_seed": 1001,
+    "init_seed": 1,
+    "fraction": 0.3,
+    "weight_decay": 1.0,
+    "init_scale": 1.0,
+    "lr": 0.001,
+    "batch_size": 0,
+    "decay_policy": "all",
+    "max_steps": 100000
+   },
+   "stopped_at": 34200,
+   "reason": "post_grokking_window",
+   "sustained_grok_step": 24200,
+   "rows": 343
+  },
+  "ml-add-f30-wd0.3-s2": {
+   "spec": {
+    "run_id": "ml-add-f30-wd0.3-s2",
+    "stage": "H_mlp",
+    "family": "mlp",
+    "operation": "add",
+    "seed": 2,
+    "split_seed": 1002,
+    "init_seed": 2,
+    "fraction": 0.3,
+    "weight_decay": 0.3,
+    "init_scale": 1.0,
+    "lr": 0.001,
+    "batch_size": 0,
+    "decay_policy": "all",
+    "max_steps": 100000
+   },
+   "stopped_at": 63700,
+   "reason": "post_grokking_window",
+   "sustained_grok_step": 53700,
+   "rows": 638
+  },
+  "ml-add-f30-wd0.3-s4": {
+   "spec": {
+    "run_id": "ml-add-f30-wd0.3-s4",
+    "stage": "H_mlp",
+    "family": "mlp",
+    "operation": "add",
+    "seed": 4,
+    "split_seed": 1004,
+    "init_seed": 4,
+    "fraction": 0.3,
+    "weight_decay": 0.3,
+    "init_scale": 1.0,
+    "lr": 0.001,
+    "batch_size": 0,
+    "decay_policy": "all",
+    "max_steps": 100000
+   },
+   "stopped_at": 70000,
+   "reason": "post_grokking_window",
+   "sustained_grok_step": 60000,
+   "rows": 701
+  },
+  "ml-add-f30-wd0.3-s0": {
+   "spec": {
+    "run_id": "ml-add-f30-wd0.3-s0",
+    "stage": "H_mlp",
+    "family": "mlp",
+    "operation": "add",
+    "seed": 0,
+    "split_seed": 1000,
+    "init_seed": 0,
+    "fraction": 0.3,
+    "weight_decay": 0.3,
+    "init_scale": 1.0,
+    "lr": 0.001,
+    "batch_size": 0,
+    "decay_policy": "all",
+    "max_steps": 100000
+   },
+   "stopped_at": 74700,
+   "reason": "post_grokking_window",
+   "sustained_grok_step": 64700,
+   "rows": 748
+  },
+  "ml-add-f30-wd0.3-s1": {
+   "spec": {
+    "run_id": "ml-add-f30-wd0.3-s1",
+    "stage": "H_mlp",
+    "family": "mlp",
+    "operation": "add",
+    "seed": 1,
+    "split_seed": 1001,
+    "init_seed": 1,
+    "fraction": 0.3,
+    "weight_decay": 0.3,
+    "init_scale": 1.0,
+    "lr": 0.001,
+    "batch_size": 0,
+    "decay_policy": "all",
+    "max_steps": 100000
+   },
+   "stopped_at": 78300,
+   "reason": "post_grokking_window",
+   "sustained_grok_step": 68300,
+   "rows": 784
+  },
+  "ml-add-f30-wd0.3-s3": {
+   "spec": {
+    "run_id": "ml-add-f30-wd0.3-s3",
+    "stage": "H_mlp",
+    "family": "mlp",
+    "operation": "add",
+    "seed": 3,
+    "split_seed": 1003,
+    "init_seed": 3,
+    "fraction": 0.3,
+    "weight_decay": 0.3,
+    "init_scale": 1.0,
+    "lr": 0.001,
+    "batch_size": 0,
+    "decay_policy": "all",
+    "max_steps": 100000
+   },
+   "stopped_at": 79100,
+   "reason": "post_grokking_window",
+   "sustained_grok_step": 69100,
+   "rows": 792
+  },
+  "ml-add-f30-wd0-s0": {
+   "spec": {
+    "run_id": "ml-add-f30-wd0-s0",
+    "stage": "H_mlp",
+    "family": "mlp",
+    "operation": "add",
+    "seed": 0,
+    "split_seed": 1000,
+    "init_seed": 0,
+    "fraction": 0.3,
+    "weight_decay": 0.0,
+    "init_scale": 1.0,
+    "lr": 0.001,
+    "batch_size": 0,
+    "decay_policy": "all",
+    "max_steps": 100000
+   },
+   "stopped_at": 100000,
+   "reason": "budget",
+   "sustained_grok_step": null,
+   "rows": 1001
+  },
+  "ml-add-f30-wd0-s1": {
+   "spec": {
+    "run_id": "ml-add-f30-wd0-s1",
+    "stage": "H_mlp",
+    "family": "mlp",
+    "operation": "add",
+    "seed": 1,
+    "split_seed": 1001,
+    "init_seed": 1,
+    "fraction": 0.3,
+    "weight_decay": 0.0,
+    "init_scale": 1.0,
+    "lr": 0.001,
+    "batch_size": 0,
+    "decay_policy": "all",
+    "max_steps": 100000
+   },
+   "stopped_at": 100000,
+   "reason": "budget",
+   "sustained_grok_step": null,
+   "rows": 1001
+  },
+  "ml-add-f30-wd0-s2": {
+   "spec": {
+    "run_id": "ml-add-f30-wd0-s2",
+    "stage": "H_mlp",
+    "family": "mlp",
+    "operation": "add",
+    "seed": 2,
+    "split_seed": 1002,
+    "init_seed": 2,
+    "fraction": 0.3,
+    "weight_decay": 0.0,
+    "init_scale": 1.0,
+    "lr": 0.001,
+    "batch_size": 0,
+    "decay_policy": "all",
+    "max_steps": 100000
+   },
+   "stopped_at": 100000,
+   "reason": "budget",
+   "sustained_grok_step": null,
+   "rows": 1001
+  },
+  "ml-add-f30-wd0-s3": {
+   "spec": {
+    "run_id": "ml-add-f30-wd0-s3",
+    "stage": "H_mlp",
+    "family": "mlp",
+    "operation": "add",
+    "seed": 3,
+    "split_seed": 1003,
+    "init_seed": 3,
+    "fraction": 0.3,
+    "weight_decay": 0.0,
+    "init_scale": 1.0,
+    "lr": 0.001,
+    "batch_size": 0,
+    "decay_policy": "all",
+    "max_steps": 100000
+   },
+   "stopped_at": 100000,
+   "reason": "budget",
+   "sustained_grok_step": null,
+   "rows": 1001
+  },
+  "ml-add-f30-wd0-s4": {
+   "spec": {
+    "run_id": "ml-add-f30-wd0-s4",
+    "stage": "H_mlp",
+    "family": "mlp",
+    "operation": "add",
+    "seed": 4,
+    "split_seed": 1004,
+    "init_seed": 4,
+    "fraction": 0.3,
+    "weight_decay": 0.0,
+    "init_scale": 1.0,
+    "lr": 0.001,
+    "batch_size": 0,
+    "decay_policy": "all",
+    "max_steps": 100000
+   },
+   "stopped_at": 100000,
+   "reason": "budget",
+   "sustained_grok_step": null,
+   "rows": 1001
+  },
+  "ml-add-f30-wd0.1-s0": {
+   "spec": {
+    "run_id": "ml-add-f30-wd0.1-s0",
+    "stage": "H_mlp",
+    "family": "mlp",
+    "operation": "add",
+    "seed": 0,
+    "split_seed": 1000,
+    "init_seed": 0,
+    "fraction": 0.3,
+    "weight_decay": 0.1,
+    "init_scale": 1.0,
+    "lr": 0.001,
+    "batch_size": 0,
+    "decay_policy": "all",
+    "max_steps": 100000
+   },
+   "stopped_at": 100000,
+   "reason": "budget",
+   "sustained_grok_step": null,
+   "rows": 1001
+  },
+  "ml-add-f30-wd0.1-s1": {
+   "spec": {
+    "run_id": "ml-add-f30-wd0.1-s1",
+    "stage": "H_mlp",
+    "family": "mlp",
+    "operation": "add",
+    "seed": 1,
+    "split_seed": 1001,
+    "init_seed": 1,
+    "fraction": 0.3,
+    "weight_decay": 0.1,
+    "init_scale": 1.0,
+    "lr": 0.001,
+    "batch_size": 0,
+    "decay_policy": "all",
+    "max_steps": 100000
+   },
+   "stopped_at": 100000,
+   "reason": "budget",
+   "sustained_grok_step": null,
+   "rows": 1001
+  },
+  "ml-add-f30-wd0.1-s2": {
+   "spec": {
+    "run_id": "ml-add-f30-wd0.1-s2",
+    "stage": "H_mlp",
+    "family": "mlp",
+    "operation": "add",
+    "seed": 2,
+    "split_seed": 1002,
+    "init_seed": 2,
+    "fraction": 0.3,
+    "weight_decay": 0.1,
+    "init_scale": 1.0,
+    "lr": 0.001,
+    "batch_size": 0,
+    "decay_policy": "all",
+    "max_steps": 100000
+   },
+   "stopped_at": 100000,
+   "reason": "budget",
+   "sustained_grok_step": null,
+   "rows": 1001
+  },
+  "ml-add-f30-wd0.1-s3": {
+   "spec": {
+    "run_id": "ml-add-f30-wd0.1-s3",
+    "stage": "H_mlp",
+    "family": "mlp",
+    "operation": "add",
+    "seed": 3,
+    "split_seed": 1003,
+    "init_seed": 3,
+    "fraction": 0.3,
+    "weight_decay": 0.1,
+    "init_scale": 1.0,
+    "lr": 0.001,
+    "batch_size": 0,
+    "decay_policy": "all",
+    "max_steps": 100000
+   },
+   "stopped_at": 100000,
+   "reason": "budget",
+   "sustained_grok_step": null,
+   "rows": 1001
+  },
+  "ml-add-f30-wd0.1-s4": {
+   "spec": {
+    "run_id": "ml-add-f30-wd0.1-s4",
+    "stage": "H_mlp",
+    "family": "mlp",
+    "operation": "add",
+    "seed": 4,
+    "split_seed": 1004,
+    "init_seed": 4,
+    "fraction": 0.3,
+    "weight_decay": 0.1,
+    "init_scale": 1.0,
+    "lr": 0.001,
+    "batch_size": 0,
+    "decay_policy": "all",
+    "max_steps": 100000
+   },
+   "stopped_at": 100000,
+   "reason": "budget",
+   "sustained_grok_step": null,
+   "rows": 1001
+  }
+ },
+ "elapsed_seconds": 2454.4382485000024,
+ "peak_memory_mb": 660.892578125,
+ "model": {
+  "family": "mlp",
+  "layers": 3,
+  "input": "one-hot(a) concatenated with one-hot(b), 2p = 194 dimensions",
+  "hidden": [
+   256,
+   256
+  ],
+  "activation": "ReLU",
+  "input_shape": [
+   "batch",
+   194
+  ],
+  "output_shape": [
+   "batch",
+   97
+  ],
+  "parameters": 140641,
+  "trainable_parameters": 140641,
+  "init": "PyTorch nn.Linear default, U(-1/sqrt(fan_in), 1/sqrt(fan_in)), times the initialisation scale"
+ },
+ "optimizer": {
+  "optimizer": "torch.optim.AdamW (decoupled weight decay applied per model, see optimizer.py)",
+  "lr": 0.001,
+  "betas": [
+   0.9,
+   0.98
+  ],
+  "eps": 1e-08,
+  "amsgrad": false,
+  "warmup_steps": 10,
+  "schedule": "linear warm-up, then constant",
+  "gradient_clipping": null,
+  "decay_policy": "all",
+  "decayed_parameters": [
+   "W_a",
+   "W_b",
+   "b_1",
+   "W_2",
+   "b_2",
+   "W_3",
+   "b_3"
+  ],
+  "excluded_parameters": []
+ }
+}

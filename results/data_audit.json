@@ -1,0 +1,33 @@
+{
+  "modulus": 97,
+  "examples": 9409,
+  "unique_pairs": 9409,
+  "vocabulary": 98,
+  "equality_token": 97,
+  "sequence": "[a, b, =]",
+  "prediction_position": 2,
+  "primitive_root": 5,
+  "operations": {
+    "add": {
+      "sha256": "f2d5332053ecf200d83d05f8509703db0e4bacab518c21a4891a458269c96563",
+      "target_min": 0,
+      "target_max": 96,
+      "class_counts_min": 97,
+      "class_counts_max": 97
+    },
+    "sub": {
+      "sha256": "18814f5e60328d76319a6a2b2314bf3a0449f12e59bf17da7cfe710fc035249b",
+      "target_min": 0,
+      "target_max": 96,
+      "class_counts_min": 97,
+      "class_counts_max": 97
+    },
+    "mul": {
+      "sha256": "0f39a409fa82ba85acf2bf7f7e2a29f3dfb95764bd3389d0f6661734034f2978",
+      "target_min": 0,
+      "target_max": 96,
+      "class_counts_min": 96,
+      "class_counts_max": 193
+    }
+  }
+}

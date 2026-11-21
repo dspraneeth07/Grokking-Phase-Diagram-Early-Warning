@@ -1,0 +1,32 @@
+{
+  "segments": [
+    {
+      "started_utc": "2026-11-21T04:26:41Z"
+    },
+    {
+      "started_utc": "2026-11-21T05:46:21Z"
+    }
+  ],
+  "config": "config.yaml",
+  "config_sha256": "ab70236116f05d4e8341d257390e8c542d700bd7db4a3c5f34f14ed7648c4d01",
+  "preregistration_sha256": "ddbdf2478dbb96b59e30f2d5b565013ffd5882c74e78bd49d4fcb426beffa821",
+  "environment": {
+    "python": "3.14.6",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 198 Stepping 2, GenuineIntel",
+    "machine": "AMD64",
+    "cpu_count": 24,
+    "torch": "2.14.0+cu130",
+    "numpy": "2.5.1",
+    "scipy": "1.18.0",
+    "device": "cuda",
+    "cuda": "13.0",
+    "tf32_matmul": false,
+    "deterministic_algorithms": true,
+    "ram_gb": 31.4,
+    "gpu": "NVIDIA GeForce RTX 5070 Ti Laptop GPU",
+    "gpu_memory_gb": 11.94,
+    "cudnn": 92400
+  },
+  "git_commit": "c8eefcac40a188f499046489c80db3705d2b1829"
+}

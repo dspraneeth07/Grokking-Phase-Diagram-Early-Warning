@@ -1,0 +1,60 @@
+% Task, models and protocol. Static text; every number is fixed by the preregistration (no results here).
+\section{Task, models and training}
+\label{sec:setup}
+
+\paragraph{Task.}
+For the prime $p = 97$ we enumerate all $p^2 = 9{,}409$ operand pairs $(a, b)$ with $a, b \in \{0, \dots, 96\}$ and label each with $c = (a \circ b) \bmod p$ for one operation $\circ \in \{+, -, \times\}$ per run. The input is the token sequence $[a, b, \mathtt{=}]$ (operand tokens $0$ to $96$, the equality token is $97$), and the model predicts $c$ at the position of $\mathtt{=}$. For seed index $s \in \{0, \dots, 4\}$, a random permutation of the pairs seeded with $1000 + s$ puts the first $\mathrm{round}(f \cdot p^2)$ pairs in the training set and the rest in the test set. Splits depend only on $(f, s)$ and are shared by all operations, weight decays and initialisation scales, so comparisons across these factors are paired. The initialisation seed is $s$, drawn from a separate stream. There is no validation set because nothing is tuned: every hyperparameter is fixed in the preregistered configuration.
+
+\paragraph{Mirrored test pairs.}
+Addition and multiplication are commutative, so the answer to a test pair $(a, b)$ is known whenever its mirror $(b, a)$ is a training pair. A model that memorises the training set and has learned only the symmetry of its input already answers these pairs. For $f = 0.5$ about half of the test pairs are of this kind, which is why a network trained without weight decay sits near 50\% test accuracy (Section~\ref{sec:results}). We therefore also measure accuracy on \emph{unmirrored} test pairs, whose mirror is not in the training set, and define the onset of generalisation on them (Definition~\ref{def:events}).
+
+\paragraph{Transformer.}
+We follow the one-layer model of \citet{nanda2023progress}: learned token and positional embeddings of width $d = 128$, one attention layer with four heads of width 32, a ReLU MLP of width 512 with biases, and an untied unembedding to the 97 classes, without layer normalisation (222{,}592 parameters). The output is read from the residual stream at the $\mathtt{=}$ position, which attends to all three positions. All weights are initialised from $\mathcal{N}(0, 1/d)$ except the unembedding ($\mathcal{N}(0, 1/p)$), biases are zero, and every initial tensor is multiplied by the initialisation scale $\alpha$ ($\alpha = 1$ unless stated), as in \citet{liu2023omnigrok}.
+
+\paragraph{MLP control.}
+A three-layer MLP receives the concatenated one-hot codes of $a$ and $b$ (194 inputs), has two ReLU layers of width 256 and a linear output (140{,}385 parameters), with PyTorch's default initialisation. It sees the same information and predicts the same classes; it is an architecture control, not a size-matched alternative.
+
+\paragraph{Optimisation.}
+All runs use AdamW \citep{loshchilov2019decoupled} with learning rate $10^{-3}$, $\beta = (0.9, 0.98)$, $\epsilon = 10^{-8}$, a linear warm-up over 10 updates and a constant rate afterwards, no gradient clipping, and full-batch updates, the settings of \citet{nanda2023progress} and, except for the batch, of \citet{power2022grokking}. Weight decay is decoupled: each update first multiplies the parameters by $1 - \eta\lambda$ and then applies the Adam step computed from the gradient of the loss alone. This is not L2 regularisation, whose penalty gradient would be rescaled coordinate by coordinate by Adam. In the primary policy every parameter decays, as in both reference implementations \citep{openai2022grokcode,nanda2023progress}. Training is in strict FP32 with deterministic kernels.
+
+\paragraph{Budget and logging.}
+Each run has a budget of $10^5$ updates. Every 100 updates we record, on all 9{,}409 pairs, the train and test loss and accuracy, the accuracy on unmirrored test pairs, the $\ell_2$ norms of all parameters and of each parameter group, the gradient norm, and the Fourier statistics below. Test quantities are observed only; they never enter the loss, the optimiser or a selection. Their single use during training is a preregistered saving of compute: a run that has reached sustained grokking stops $10^4$ updates later. Runs that do not grok train for the full budget, so censoring is not affected.
+
+\section{Protocol}
+\label{sec:protocol}
+
+\subsection{Grid}
+The grid was fixed before any run (Table~\ref{tab:grid}). The primary block crosses weight decay $\lambda \in \{0, 0.1, 0.3, 1\}$ with training fraction $f \in \{0.3, 0.5, 0.7\}$ for addition, with five seeds per cell; $\lambda = 0$ is the no-decay baseline and $(f, \lambda) = (0.3, 1)$ is the reference cell of \citet{nanda2023progress}. Subtraction and multiplication repeat the grid for $\lambda > 0$. Four ablations vary one factor at a time at $f = 0.3$, $\lambda \in \{0.1, 0.3, 1\}$: the initialisation scale ($\alpha \in \{0.5, 2\}$), minibatches of 512 pairs, a learning rate of $3 \times 10^{-4}$, and a decay policy that exempts the embeddings and biases. The MLP control repeats the primary block. In total there are 285 runs.
+
+\input{../tables/grid.tex}
+
+\subsection{Events and censoring}
+\begin{definition}[Events]
+\label{def:events}
+With evaluations every 100 updates, $t_{\text{train}}$ is the first step with training accuracy $\ge 0.99$; $t_{99}$ the first step with test accuracy $\ge 0.99$; and the \emph{sustained grokking step} $t_{\text{grok}}$ the first step $t$ with test accuracy $\ge 0.99$ at $t$ and at the next nine evaluations. The \emph{delay} is $D = t_{\text{grok}} - t_{\text{train}}$. The generalisation onset $t_{50}^{\text{um}}$ is the first step with accuracy $\ge 0.5$ on unmirrored test pairs.
+\end{definition}
+A single crossing of 99\% can be transient, so grokking requires the 10-evaluation persistence. A run without $t_{\text{grok}}$ is right-censored at its last evaluation: it has no delay, and it is never assigned one. We estimate the distribution of time to grokking per cell with the Kaplan--Meier product-limit estimator \citep{kaplan1958nonparametric}, which uses censored runs correctly, and compare cells with log-rank tests \citep{mantel1966evaluation}. Medians computed only over runs that grokked are reported as conditional on success.
+
+\subsection{Weight norm and Fourier concentration}
+The weight norm is $\|\theta\|_2$ over all parameters. Its trailing slope at step $t$ is the least-squares slope over the evaluations in $[t - 500, t]$, and the \emph{norm-decline onset} is the first evaluation at or after $t_{\text{train}}$ that starts three consecutive negative slopes.
+
+For addition and subtraction the operands form the cyclic group $\mathbb{Z}_p$, so we analyse the operand embedding $h(x) \in \mathbb{R}^d$ (the embedding row of token $x$) over $x = 0, \dots, p - 1$ with the normalised discrete Fourier transform
+\begin{equation}
+\hat h(k) = \frac{1}{n} \sum_{x=0}^{n-1} h(x)\, e^{-2\pi i k x / n}, \qquad E(k) = \|\hat h(k)\|_2^2,
+\end{equation}
+with $n = p$. For multiplication the non-zero residues form the cyclic group $(\mathbb{Z}_p)^\times$ of order $p - 1$, and $a \cdot b$ corresponds to the sum of discrete logarithms, so we order the tokens $1, \dots, 96$ by discrete logarithm base the primitive root 5 and use $n = p - 1$. Since $h$ is real, $E(k) = E(n - k)$; we fold each pair $\{k, n - k\}$, drop the constant component $k = 0$, and normalise to a distribution $P$ over the $\lfloor n/2 \rfloor$ folded frequencies. The \emph{Fourier concentration} $S_5$ is the total share of the five largest frequencies, and the spectral entropy is $-\sum_k P(k) \log P(k) / \log \lfloor n/2 \rfloor$. A random embedding has $S_5 \approx 0.12$; an embedding built from five frequencies has $S_5$ near 1. \citet{nanda2023progress} found five key frequencies in this architecture, which is why we use five. A concentrated spectrum does not, by itself, identify the algorithm a model implements \citep{zhong2023clock}.
+
+\subsection{Early-warning indicators}
+An early-warning indicator must use only what is known at the moment it fires. Ours read training accuracy and the weights, never test accuracy, and are armed at $t_{\text{train}}$. The \emph{saturation} alarm fires at $t_{\text{train}}$ itself; it is the trivial reference, since any model that has memorised may later grok. The \emph{norm} alarm fires at the third consecutive evaluation with negative trailing slope; the \emph{Fourier} alarm at the third consecutive evaluation with $S_5$ at least $0.10$ above its value at $t_{\text{train}}$; and the \emph{combined} alarm when both have fired. In a run that groks, firing before $t_{\text{grok}}$ is a true positive with lead $t_{\text{grok}} - t_{\text{fire}}$ and normalised lead equal to the lead divided by $D$; firing later, or never, is a false negative. In a censored run any firing is a false positive. Following the preregistration, an alarm is \emph{useful} if its median normalised lead is at least 0.10 and its false-positive rate at most 0.20. A test confirms that no alarm changes when the future of a trajectory is altered.
+
+\subsection{Hypotheses and statistics}
+\label{sec:hyp}
+The three hypotheses and their decision rules were preregistered.
+
+\textbf{H1 (weight decay shortens the delay).} For addition, each $(f, s)$ at $\lambda = 1$ is paired with the same $(f, s)$ at $\lambda = 0.1$. A run's time is its delay if it grokked and, if censored, the time from $t_{\text{train}}$ to the end of its budget, a lower bound. Pairs in which both runs are censored are dropped. H1 is supported if a one-sided Wilcoxon signed-rank test \citep{wilcoxon1945individual} of $d = \text{time}(0.1) - \text{time}(1)$ gives $p < 0.05$ and at least as many runs grok at $\lambda = 1$ as at $0.1$; refuted if the median of $d$ is not positive or fewer runs grok at $\lambda = 1$.
+
+\textbf{H2 (the norm falls before generalisation).} Among primary runs with $\lambda > 0$ that grok, the norm-decline onset precedes $t_{50}^{\text{um}}$ in more than half of the runs, with a one-sided binomial test giving $p < 0.05$; refuted if it precedes in half or fewer (runs without an onset count against H2).
+
+\textbf{H3 (early warning is useful).} On the 150 runs of the primary and operation blocks, at least one of the norm, Fourier or combined alarms is useful; refuted if none is useful and each has a median normalised lead of at most 0 or a false-positive rate above 0.30.
+
+Each run is one observation; the evaluations within a run are never treated as independent. Proportions carry Wilson intervals; secondary tests are Holm-corrected within their family \citep{holm1979simple}. The pipeline would have been declared invalid if the reference cell had grokked in fewer than three of five seeds or if any no-decay run had failed to memorise.

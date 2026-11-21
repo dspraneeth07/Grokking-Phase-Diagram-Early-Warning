@@ -1,0 +1,13 @@
+{
+  "started_utc": "2026-11-21T06:07:12Z",
+  "groups": [
+    "C_operations__transformer__f30",
+    "G_policy__transformer__f30",
+    "E_minibatch__transformer__f30",
+    "H_mlp__mlp__f50",
+    "H_mlp__mlp__f70"
+  ],
+  "power_throttling_disabled": true,
+  "pid": 42892,
+  "finished_utc": "2026-11-21T11:25:54Z"
+}

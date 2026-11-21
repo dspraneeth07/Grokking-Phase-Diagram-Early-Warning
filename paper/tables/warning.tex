@@ -1,0 +1,16 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Early-warning alarms on the 150 runs of the primary and operation blocks (128 grokked, 22 censored). Recall, false-positive rate (FPR) and precision in percent; lead in updates; normalised lead is the lead divided by the delay. Useful: median normalised lead $\ge 0.10$ and FPR $\le 20$\%.}
+\label{tab:warning}
+\begin{tabular}{lrrrrrrrrrl}
+\toprule
+Alarm & TP & FN & FP & TN & Recall & FPR & Prec. & Lead & Norm.\ lead & Useful \\
+\midrule
+Saturation (reference) & 128 & 0 & 22 & 0 & 100 & 100 & 85 & 6{,}300 & 1.00 & no \\
+Norm decline & 112 & 16 & 16 & 6 & 88 & 73 & 88 & 7{,}150 & 0.87 & no \\
+Fourier rise & 109 & 19 & 16 & 6 & 85 & 73 & 87 & 5{,}200 & 0.63 & no \\
+Norm and Fourier & 109 & 19 & 11 & 11 & 85 & 50 & 91 & 5{,}200 & 0.63 & no \\
+\bottomrule
+\end{tabular}
+\end{table*}

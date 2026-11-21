@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Phase diagram. For each operation, weight decay $\lambda$ and training fraction $f$: runs with sustained grokking out of five, and the Kaplan--Meier median step to sustained grokking (-- : not reached within 100{,}000 updates, so more than half the runs are censored).}
+\label{tab:phase}
+\begin{tabular}{llrrrrrr}
+\toprule
+& & \multicolumn{2}{c}{$f = 0.3$} & \multicolumn{2}{c}{$f = 0.5$} & \multicolumn{2}{c}{$f = 0.7$} \\ \cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8} Operation & $\lambda$ & grok & median & grok & median & grok & median \\
+\midrule
+addition & 0 & 0/5 & -- & 0/5 & -- & 0/5 & -- \\
+ & 0.1 & 5/5 & 59{,}200 & 5/5 & 14{,}500 & 5/5 & 6{,}500 \\
+ & 0.3 & 5/5 & 23{,}500 & 5/5 & 4{,}200 & 5/5 & 1{,}700 \\
+ & 1 & 5/5 & 7{,}800 & 5/5 & 900 & 5/5 & 400 \\
+\addlinespace
+subtraction & 0.1 & 1/5 & -- & 5/5 & 25{,}000 & 4/5 & 12{,}800 \\
+ & 0.3 & 3/5 & 92{,}400 & 5/5 & 8{,}900 & 5/5 & 4{,}300 \\
+ & 1 & 5/5 & 16{,}400 & 5/5 & 2{,}300 & 5/5 & 1{,}100 \\
+\addlinespace
+multiplication & 0.1 & 5/5 & 58{,}100 & 5/5 & 15{,}800 & 5/5 & 3{,}900 \\
+ & 0.3 & 5/5 & 27{,}700 & 5/5 & 5{,}400 & 5/5 & 1{,}000 \\
+ & 1 & 5/5 & 8{,}500 & 5/5 & 1{,}200 & 5/5 & 500 \\
+\bottomrule
+\end{tabular}
+\end{table*}

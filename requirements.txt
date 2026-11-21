@@ -1,0 +1,9 @@
+# Exact pins. Experiment-specific packages are added and pinned when the experiment is implemented.
+numpy==2.5.1
+pandas==2.3.3
+scipy==1.18.0
+scikit-learn==1.9.1
+matplotlib==3.11.1
+PyYAML==6.0.3
+pytest==9.1.1
+-r ../../environment/requirements-dl.txt

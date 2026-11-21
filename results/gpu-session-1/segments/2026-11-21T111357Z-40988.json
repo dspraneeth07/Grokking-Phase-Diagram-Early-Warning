@@ -1,0 +1,9 @@
+{
+  "started_utc": "2026-11-21T11:13:57Z",
+  "groups": [
+    "B_primary__transformer__f70"
+  ],
+  "power_throttling_disabled": true,
+  "pid": 40988,
+  "finished_utc": "2026-11-21T11:57:53Z"
+}

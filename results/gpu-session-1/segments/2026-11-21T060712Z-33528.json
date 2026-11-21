@@ -1,0 +1,11 @@
+{
+  "started_utc": "2026-11-21T06:07:12Z",
+  "groups": [
+    "B_primary__transformer__f30",
+    "D_init__transformer__f30",
+    "H_mlp__mlp__f30"
+  ],
+  "power_throttling_disabled": true,
+  "pid": 33528,
+  "finished_utc": "2026-11-21T09:54:35Z"
+}

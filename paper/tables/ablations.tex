@@ -1,0 +1,30 @@
+\begin{table*}[t]
+\centering
+\small
+\caption{Ablations at addition, $f = 0.3$ (exploratory). Reference: the matching primary cell. Grok: runs with sustained grokking out of five; median: Kaplan--Meier median step; difference: median over seeds of the paired difference in time from training saturation to grokking (censored runs at their bound); $p$: two-sided Wilcoxon, Holm-corrected within each ablation.}
+\label{tab:ablations}
+\begin{tabular}{llrrrrrr}
+\toprule
+Ablation & Setting & \multicolumn{2}{c}{Reference} & \multicolumn{2}{c}{Ablation} & Diff. & $p$ \\ \cmidrule(lr){3-4}\cmidrule(lr){5-6} & & grok & median & grok & median & & \\
+\midrule
+Init.\ scale & wd0.1 init0.5 & 5/5 & 59{,}200 & 3/5 & 96{,}500 & 27{,}800 & 0.375 \\
+ & wd0.1 init2 & 5/5 & 59{,}200 & 5/5 & 54{,}300 & \ensuremath{-}6{,}300 & 0.938 \\
+ & wd0.3 init0.5 & 5/5 & 23{,}500 & 5/5 & 52{,}100 & 19{,}800 & 0.375 \\
+ & wd0.3 init2 & 5/5 & 23{,}500 & 5/5 & 23{,}200 & \ensuremath{-}6{,}500 & 0.938 \\
+ & wd1 init0.5 & 5/5 & 7{,}800 & 5/5 & 12{,}500 & 4{,}700 & 0.500 \\
+ & wd1 init2 & 5/5 & 7{,}800 & 5/5 & 5{,}800 & \ensuremath{-}3{,}800 & 0.938 \\
+\addlinespace
+Minibatch 512 & wd0.1 & 5/5 & 59{,}200 & 4/5 & 70{,}600 & 13{,}300 & 0.188 \\
+ & wd0.3 & 5/5 & 23{,}500 & 5/5 & 26{,}800 & 1{,}700 & 0.875 \\
+ & wd1 & 5/5 & 7{,}800 & 5/5 & 7{,}900 & \ensuremath{-}900 & 0.875 \\
+\addlinespace
+lr $3{\times}10^{-4}$ & wd0.1 & 5/5 & 59{,}200 & 0/5 & -- & 40{,}600 & 0.188 \\
+ & wd0.3 & 5/5 & 23{,}500 & 2/5 & -- & 71{,}800 & 0.188 \\
+ & wd1 & 5/5 & 7{,}800 & 5/5 & 38{,}900 & 30{,}900 & 0.188 \\
+\addlinespace
+Decay policy & wd0.1 & 5/5 & 59{,}200 & 4/5 & 74{,}200 & 15{,}000 & 0.188 \\
+ & wd0.3 & 5/5 & 23{,}500 & 5/5 & 41{,}800 & 17{,}500 & 0.188 \\
+ & wd1 & 5/5 & 7{,}800 & 5/5 & 14{,}200 & 6{,}400 & 0.188 \\
+\bottomrule
+\end{tabular}
+\end{table*}
