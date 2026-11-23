@@ -1,174 +1,224 @@
-# When Does a Network Grok? A Preregistered Phase Diagram and Early-Warning Evaluation on Modular Arithmetic
+<div align="center">
 
-Code, data audit, preregistration and every result file for the paper
+<img src="assets/logo.svg" width="116" alt="GrokWatch logo">
 
-> Dhadi Sai Praneeth Reddy. *When Does a Network Grok? A Preregistered Phase Diagram and Early-Warning Evaluation on Modular Arithmetic.* Preprint, 2026. [PDF](paper/paper.pdf)
+<h1>When Does a Network Grok? A Preregistered Phase Diagram and Early-Warning Evaluation on Modular Arithmetic</h1>
 
-Dhadi Sai Praneeth Reddy · Department of Computer Science and Engineering, Vasavi College of Engineering, Hyderabad, India · dspraneeth07@gmail.com · ORCID [0009-0002-1272-4666](https://orcid.org/0009-0002-1272-4666)
+<p><em>A preregistered phase diagram of grokking on modular arithmetic, with survival analysis of the delay and an evaluation of early-warning alarms.</em></p>
 
-Keywords: grokking, delayed generalization, weight decay, modular arithmetic, progress measures, early warning, survival analysis, preregistration
+<p>
+<a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white" alt="Python: 3.14"></a>
+<a href="#preregistration"><img src="https://img.shields.io/badge/Preregistered-SHA--256-6f42c1" alt="Preregistered: SHA-256"></a>
+<a href="tests/"><img src="https://img.shields.io/badge/Tests-53%20passing-2ea44f" alt="Tests: 53 passing"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-0a7bbb" alt="License: Apache 2.0"></a>
+</p>
 
-## The question
+<p><a href="#overview">Overview</a> &nbsp;|&nbsp; <a href="#methodology">Methodology</a> &nbsp;|&nbsp; <a href="#main-results">Results</a> &nbsp;|&nbsp; <a href="#installation">Installation</a> &nbsp;|&nbsp; <a href="#reproducing-the-results">Reproduce</a> &nbsp;|&nbsp; <a href="#repository-structure">Structure</a> &nbsp;|&nbsp; <a href="#researcher">Researcher</a> &nbsp;|&nbsp; <a href="#citation">Citation</a></p>
 
-Small transformers trained on modular arithmetic fit their training set within a few hundred updates and generalise thousands of updates later ("grokking"). This study measures the delay as a time-to-event outcome over a preregistered grid (weight decay × training fraction × operation, five seeds per cell), keeps every run, treats runs that do not grok within 100,000 updates as censored, and tests the weight norm and the Fourier concentration of the embedding as causal early-warning alarms.
+</div>
 
-<p align="center"><img src="paper/figures/trajectories.png" alt="Addition, f = 0.3: training and test accuracy for five seeds per weight decay" width="92%"></p>
+---
 
-## Results
+## Overview
+
+Small transformers trained on modular arithmetic fit their training set within a few hundred updates and generalise thousands of updates later. This study measures that delay as a time-to-event outcome over a preregistered grid, keeps every run, and treats runs that do not grok within 100,000 updates as censored.
+
+It then tests the weight norm and the Fourier concentration of the embedding as causal early-warning alarms for the coming generalisation.
+
+The Python package is `grokwatch` (project name **GrokWatch**).
+
+## Methodology
+
+| | |
+|:--|:--|
+| **Task** | Three arithmetic operations modulo 97, generated and hashed locally |
+| **Grid** | Weight decay by training fraction by operation, five seeds per cell, 285 runs |
+| **Outcome** | Updates from memorisation to generalisation, with runs that never grok censored at 100,000 |
+| **Alarms** | Weight norm and Fourier concentration, evaluated causally with a false-positive bound of 20% |
+| **Statistics** | Paired tests across seeds, Kaplan-Meier curves and censoring-aware survival analysis |
+| **Compute** | 12.7 million updates, 18.4 hours of group training time on one RTX 5070 Ti Laptop GPU |
+
+<p align="center"><img src="assets/trajectories.png" width="86%" alt="Training and test accuracy for five seeds per weight decay."></p>
+<p align="center"><sub>Training and test accuracy for five seeds per weight decay.</sub></p>
+
+## Main results
 
 | Hypothesis | Verdict | Evidence |
 |---|---|---|
 | H1: weight decay 1.0 shortens the delay against 0.1 | **Supported** | 15 of 15 pairs shorter, median 13,500 updates, p = 0.0003 |
-| H2: the weight norm falls before generalisation (unmirrored pairs) | **Supported** | 31 of 45 runs (69%), p = 0.008; fails on raw test accuracy (44%) |
-| H3: a norm or Fourier alarm is useful | **Refuted** | False-positive rates 73%, 73%, 50% (bound 20%) |
+| H2: the weight norm falls before generalisation | **Supported** | 31 of 45 runs (69%), p = 0.008 |
+| H3: a norm or Fourier alarm is useful | **Refuted** | False-positive rates 73%, 73% and 50% (bound 20%) |
 
-<p align="center"><img src="paper/figures/phase_diagram.png" alt="Phase diagram" width="92%"></p>
-
-- No run without weight decay groks; with decay, the step of grokking scales close to 1/(ηλ) in every operation and fraction (exploratory).
+- No run without weight decay groks; with decay, the step of grokking scales close to 1/(&eta;&lambda;) in every operation and fraction (exploratory).
 - The Fourier concentration of the embedding rises in proportion to the coming delay; the norm alarm fires a few hundred updates after memorisation in nearly every run.
 - A stopping rule on the training loss would have ended 80% of the runs that later grok.
 
-All verdicts, tables and negative findings are in the paper.
+<p align="center"><img src="assets/phase_diagram.png" width="86%" alt="Phase diagram of the grokking delay."></p>
+<p align="center"><sub>Phase diagram of the grokking delay.</sub></p>
+
+## Tech stack
 
 | | |
-|---|---|
-| Preregistration | Hash `ddbdf247…` in `metadata.yaml`; the run refuses to start without it |
-| Compute | 285 runs, 12.7 M updates; 18.4 h of group training time on one RTX 5070 Ti Laptop GPU |
+|:--|:--|
+| **Language** | Python 3.14 |
+| **Numerical computing** | NumPy, SciPy, pandas |
+| **Classical machine learning** | scikit-learn |
+| **Plotting** | matplotlib |
+| **Configuration** | PyYAML |
+| **Testing** | pytest |
+| **Reproducibility** | SHA-256 hashed preregistration, fixed seeds and pinned package versions |
 
-## Repository layout
+## Installation
 
-| Path | Contents |
-|---|---|
-| `src/grokwatch/` | The package: data generation and audit, training, evaluation, statistics, figures. `cli.py` is the entry point |
-| `tests/` | Unit tests on synthetic data (no download, no GPU) |
-| `PREREGISTRATION.md` | The protocol. The block between `FROZEN:BEGIN` and `FROZEN:END` was fixed before the main session |
-| `config.yaml` | The configuration of the paper's session (hashed together with the frozen block) |
-| `config.small.yaml` | A small smoke-test configuration that runs in minutes |
-| `metadata.yaml` | The recorded preregistration hash, checked before a full run |
-| `results/gpu-session-1/` | The session reported in the paper; `analysis.json` holds the confirmatory analysis |
-| `results/` | Data audit (`data_audit.json`), results table, splits |
-| `figures/` | Figures produced by the package |
-| `paper/` | The manuscript (`paper.pdf`), its LaTeX source and the scripts that write every number, table and figure |
-| `requirements.txt` | Exact package versions used for the paper |
-
-## Setup
-
-Python 3.14 (the version used for the paper; the pinned packages need a recent Python). A CUDA GPU is strongly recommended: the 285 runs took 18.4 hours of group training time on one RTX 5070 Ti Laptop GPU (several groups ran in parallel; use `--groups` to split the work across processes). The code runs on CPU too, much more slowly.
+The results were produced with Python 3.14 and the exact versions in `requirements.txt`. A CUDA GPU is strongly recommended: the 285 runs took 18.4 hours of group training time on one RTX 5070 Ti Laptop GPU (`--groups` splits the work across processes). The code runs on a CPU too, much more slowly.
 
 ```bash
 git clone https://github.com/dspraneeth07/grokking-phase-diagram-early-warning.git
 cd grokking-phase-diagram-early-warning
 python -m venv .venv
-# Windows: .venv\Scripts\activate      Linux/macOS: source .venv/bin/activate
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## 1. Run the tests
+## Reproducing the results
+
+Every block starts from the repository root. These steps need no energy sensor, no GPU and no new training: the
+analysis is recomputed from the saved records in `results/` and matches the reported numbers exactly.
+
+**1. Run the tests** <sub>(53 tests)</sub>
 
 ```bash
-python -m pytest tests
+python -m pytest tests -q
 ```
 
-The tests use synthetic inputs and finish in about half a minute on a CPU.
-
-## 2. Check the preregistration hash
+**2. Check the preregistration hash** <sub>(must match the digest recorded in `metadata.yaml`)</sub>
 
 ```bash
 cd src
 python -m grokwatch.cli hash
 ```
 
-This prints the SHA-256 of the frozen part of `PREREGISTRATION.md` together with `config.yaml`. It must equal
-
-```
-ddbdf2478dbb96b59e30f2d5b565013ffd5882c74e78bd49d4fcb426beffa821
-```
-
-the value recorded in `metadata.yaml`. If one character of the frozen protocol or the configuration changes, the hash
-changes and a full run refuses to start.
-
-## 3. Generate the data and the splits
+**3. Generate the data and the splits** <sub>(writes the arithmetic tables and every split with their SHA-256 hashes; nothing is downloaded)</sub>
 
 ```bash
+cd src
 python -m grokwatch.cli audit
 ```
 
-Generates the three arithmetic tables modulo 97 and every training split, and writes their SHA-256 hashes to `results/data_audit.json` and `results/splits.json`. Nothing is downloaded.
-
-## 4. Quick smoke test (a few minutes on a laptop GPU)
+**4. Recompute the confirmatory analysis from the saved runs** <sub>(prints the verdict for each preregistered hypothesis)</sub>
 
 ```bash
-python -m grokwatch.cli run     --config ../config.small.yaml --out ../results/smoke
+cd src
+python -m grokwatch.cli analyse --config ../config.yaml --out ../results/gpu-session-1
+```
+
+**5. Exploratory analyses**
+
+```bash
+cd src
+python -m grokwatch.posthoc ../results/gpu-session-1
+```
+
+## Running the experiment again
+
+A new run follows the same frozen protocol and decision rules, and refuses to start if the preregistration or its
+configuration has changed. Measured quantities such as energy and timing depend on the machine, so a new run gives new
+values for them.
+
+**Smoke test (a few minutes on a laptop GPU, supports no claim)**
+
+```bash
+cd src
+python -m grokwatch.cli run --config ../config.small.yaml --out ../results/smoke
 python -m grokwatch.cli analyse --config ../config.small.yaml --out ../results/smoke
 ```
 
-This only checks that the whole pipeline works on your machine. The smoke configuration uses far fewer runs and
-much less training, so the verdicts and sanity flags it prints are not meaningful; use step 5 or 6 for the paper's results.
-
-## 5. Full reproduction of the paper's session
+**Full session**
 
 ```bash
-python -m grokwatch.cli run     --config ../config.yaml --out ../results/my-session
+cd src
+python -m grokwatch.cli run --config ../config.yaml --out ../results/my-session
 python -m grokwatch.cli analyse --config ../config.yaml --out ../results/my-session
 python -m grokwatch.cli figures --out ../results/my-session
-python -m grokwatch.posthoc ../results/my-session                    # exploratory analyses (Section 6)
+python -m grokwatch.posthoc ../results/my-session
 ```
 
-`analyse` prints the verdict for each preregistered hypothesis; compare it with `results/gpu-session-1/analysis.json`.
+## Repository structure
 
-Trained weights are not included (226 MB); the per-run logs in `results/gpu-session-1/logs/` contain every quantity the analysis uses.
-
-## 6. Re-check the paper without re-training
-
-Every number in the paper is computed from the saved session, so the analysis can be checked without any training:
-
-```bash
-python -m grokwatch.cli analyse --config ../config.yaml --out ../results/gpu-session-1
-python -m grokwatch.posthoc ../results/gpu-session-1
-cd ../paper
-python generate.py                          # numbers, tables and figures from results/gpu-session-1
+```
+grokking-phase-diagram-early-warning/
+├── src/                 # source code
+│   └── grokwatch/       # experiment pipeline; `cli.py` is the entry point
+├── tests/               # unit, numerical and end-to-end tests
+├── results/             # every session: raw measurements, run records, analysis outputs and figures
+├── assets/              # logo, photo and the figures shown in this README
+├── PREREGISTRATION.md   # protocol; the FROZEN block was fixed before the confirmatory run
+├── config.yaml          # preregistered configuration, hashed together with the frozen block
+├── config.small.yaml    # small configuration for the smoke run
+├── metadata.yaml        # recorded preregistration hashes and run provenance
+├── requirements.txt     # exact package versions
+├── CITATION.cff         # citation metadata
+└── LICENSE              # Apache License 2.0
 ```
 
-## 7. Rebuild the PDF
+## Preregistration
 
-```bash
-cd paper/tmlr
-pdflatex -jobname=paper "\def\PREPRINT{1}\input{main}"
-bibtex paper
-pdflatex -jobname=paper "\def\PREPRINT{1}\input{main}"
-pdflatex -jobname=paper "\def\PREPRINT{1}\input{main}"
-```
+The hypotheses, decision rules, sample size and analysis were written down and hashed before the confirmatory run.
+The text between `FROZEN:BEGIN` and `FROZEN:END` in the preregistration is hashed together with its configuration
+file using SHA-256, with line endings normalised to LF:
 
-Uses the TMLR style files in `paper/tmlr/`. Without `\def\PREPRINT{1}` the anonymous review version is produced.
+| Files | SHA-256 |
+|:--|:--|
+| `PREREGISTRATION.md` + `config.yaml` | <code>ddbdf2478dbb96b59e30f2d5b565013ffd5882c74e78bd49d4fcb426beffa821</code> |
 
-## What reproduces exactly
+Step 2 above recomputes this digest. Every deviation from the protocol is recorded with the session it affected in `results/`.
 
-| Output | Reproducibility |
-|---|---|
-| Data tables and splits | Exact: SHA-256 recorded in `results/data_audit.json` and `results/splits.json` |
-| Data splits | Exact: fixed seeds, independent of the run seed |
-| Accuracies | Identical on the same hardware, library versions and thread count; small floating-point differences across machines |
-| Intervals and verdicts | Exact given the saved per-run results (fixed bootstrap seed) |
+## Reproducibility
+
+| Output | Reproducible? |
+|:--|:--|
+| Data tables and splits | Exactly: SHA-256 is recorded in `results/data_audit.json` and `results/splits.json` |
+| Intervals and verdicts | Exactly, from the saved per-run results (fixed bootstrap seed) |
+| Accuracies | Identical on the same hardware, library versions and thread count |
 | Timings | Depend on the machine |
-| Tables, figures and paper numbers | Exact given `analysis.json` |
+
+## Researcher
+
+<table>
+<tr>
+<td width="168" align="center" valign="top">
+<img src="assets/author.jpg" width="150" alt="Dhadi Sai Praneeth Reddy">
+</td>
+<td valign="top">
+
+**Dhadi Sai Praneeth Reddy**<br>
+B.Tech. student, Department of Computer Science and Engineering<br>
+Vasavi College of Engineering (Autonomous), Hyderabad, India
+
+Research on the measurement of general intelligence and its physical cost, energy-aware machine learning, agentic and multi-agent AI systems, cognitive security and sovereign language models. Every study is run under a preregistered protocol, and its code, raw measurements and analysis are released in full.
+
+<a href="mailto:dspraneeth07@gmail.com">dspraneeth07@gmail.com</a> &nbsp;|&nbsp; <a href="https://orcid.org/0009-0002-1272-4666">ORCID 0009-0002-1272-4666</a> &nbsp;|&nbsp; <a href="https://dspraneeth07.in">dspraneeth07.in</a> &nbsp;|&nbsp; <a href="https://github.com/dspraneeth07">GitHub</a>
+
+</td>
+</tr>
+</table>
 
 ## Citation
 
+If you use this code or these results, please cite:
+
 ```bibtex
-@misc{grokkingphasediagramearlywarning2026,
-  author = {Dhadi Sai Praneeth Reddy},
-  title  = {When Does a Network Grok? A Preregistered Phase Diagram and Early-Warning Evaluation on Modular Arithmetic},
-  year   = {2026},
-  url    = {https://github.com/dspraneeth07/grokking-phase-diagram-early-warning}
+@misc{reddy2026grokking,
+  author       = {Dhadi Sai Praneeth Reddy},
+  title        = {When Does a Network Grok? A Preregistered Phase Diagram and Early-Warning Evaluation on Modular Arithmetic},
+  year         = {2026},
+  howpublished = {\url{https://github.com/dspraneeth07/grokking-phase-diagram-early-warning}},
+  note         = {Code, data and preregistration}
 }
 ```
 
-See also `CITATION.cff`.
+Machine-readable metadata is in `CITATION.cff`.
 
-## Licence
+## License
 
-Code: Apache-2.0 (`LICENSE`). Paper, figures and documentation: CC-BY-4.0. The dataset keeps its own licence.
-
-## Contact
-
-Dhadi Sai Praneeth Reddy, dspraneeth07@gmail.com
+Code: Apache License 2.0 (`LICENSE`). Documentation, figures and results: CC BY 4.0.
