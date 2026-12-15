@@ -8,26 +8,21 @@
 
 <p>
 <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.14-3776AB?logo=python&logoColor=white" alt="Python: 3.14"></a>
-<a href="#preregistration"><img src="https://img.shields.io/badge/Preregistered-SHA--256-6f42c1" alt="Preregistered: SHA-256"></a>
 <a href="tests/"><img src="https://img.shields.io/badge/Tests-53%20passing-2ea44f" alt="Tests: 53 passing"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-0a7bbb" alt="License: Apache 2.0"></a>
 </p>
 
-<p><a href="#overview">Overview</a> &nbsp;|&nbsp; <a href="#methodology">Methodology</a> &nbsp;|&nbsp; <a href="#main-results">Results</a> &nbsp;|&nbsp; <a href="#installation">Installation</a> &nbsp;|&nbsp; <a href="#reproducing-the-results">Reproduce</a> &nbsp;|&nbsp; <a href="#repository-structure">Structure</a> &nbsp;|&nbsp; <a href="#researcher">Researcher</a> &nbsp;|&nbsp; <a href="#citation">Citation</a></p>
+<p><a href="#summary">Summary</a> &nbsp;|&nbsp; <a href="#method">Method</a> &nbsp;|&nbsp; <a href="#result">Result</a> &nbsp;|&nbsp; <a href="#reproduce">Reproduce</a> &nbsp;|&nbsp; <a href="#repository-layout">Layout</a> &nbsp;|&nbsp; <a href="#citation">Citation</a> &nbsp;|&nbsp; <a href="#license">License</a></p>
 
 </div>
 
 ---
 
-## Overview
+## Summary
 
-Small transformers trained on modular arithmetic fit their training set within a few hundred updates and generalise thousands of updates later. This study measures that delay as a time-to-event outcome over a preregistered grid, keeps every run, and treats runs that do not grok within 100,000 updates as censored.
+Small transformers trained on modular arithmetic fit their training set within a few hundred updates and generalise thousands of updates later. This study measures that delay as a time-to-event outcome over a preregistered grid, keeps every run, and treats runs that do not grok within 100,000 updates as censored. It then tests the weight norm and the Fourier concentration of the embedding as causal early-warning alarms for the coming generalisation. The Python package is `grokwatch` (project name **GrokWatch**).
 
-It then tests the weight norm and the Fourier concentration of the embedding as causal early-warning alarms for the coming generalisation.
-
-The Python package is `grokwatch` (project name **GrokWatch**).
-
-## Methodology
+## Method
 
 | | |
 |:--|:--|
@@ -37,17 +32,20 @@ The Python package is `grokwatch` (project name **GrokWatch**).
 | **Alarms** | Weight norm and Fourier concentration, evaluated causally with a false-positive bound of 20% |
 | **Statistics** | Paired tests across seeds, Kaplan-Meier curves and censoring-aware survival analysis |
 | **Compute** | 12.7 million updates, 18.4 hours of group training time on one RTX 5070 Ti Laptop GPU |
+| **Software** | Python 3.14 with NumPy, SciPy, pandas, scikit-learn, matplotlib, PyYAML, pytest; exact versions in `requirements.txt` |
 
 <p align="center"><img src="assets/trajectories.png" width="86%" alt="Training and test accuracy for five seeds per weight decay."></p>
 <p align="center"><sub>Training and test accuracy for five seeds per weight decay.</sub></p>
 
-## Main results
+## Result
 
-| Hypothesis | Verdict | Evidence |
-|---|---|---|
-| H1: weight decay 1.0 shortens the delay against 0.1 | **Supported** | 15 of 15 pairs shorter, median 13,500 updates, p = 0.0003 |
-| H2: the weight norm falls before generalisation | **Supported** | 31 of 45 runs (69%), p = 0.008 |
-| H3: a norm or Fourier alarm is useful | **Refuted** | False-positive rates 73%, 73% and 50% (bound 20%) |
+The confirmatory session ran from 2026-11-21 (285 runs, five seeds per cell, session valid). Every number below is from `results/gpu-session-1/analysis.json`.
+
+| Hypothesis | What was tested | Result | Verdict |
+|:--|:--|:--|:--|
+| H1 (primary) | Weight decay 1.0 shortens the delay from memorisation to generalisation against 0.1 | 15 of 15 pairs shorter, median 13,500 updates, p = 0.0003 | Supported |
+| H2 | The weight norm falls before generalisation | 31 of 45 runs (69%), p = 0.008 on unmirrored pairs | Supported |
+| H3 | A weight-norm or Fourier alarm warns of grokking with at most 20% false positives | false-positive rates 73%, 73% and 50% | Refuted |
 
 - No run without weight decay groks; with decay, the step of grokking scales close to 1/(&eta;&lambda;) in every operation and fraction (exploratory).
 - The Fourier concentration of the embedding rises in proportion to the coming delay; the norm alarm fires a few hundred updates after memorisation in nearly every run.
@@ -56,34 +54,32 @@ The Python package is `grokwatch` (project name **GrokWatch**).
 <p align="center"><img src="assets/phase_diagram.png" width="86%" alt="Phase diagram of the grokking delay."></p>
 <p align="center"><sub>Phase diagram of the grokking delay.</sub></p>
 
-## Tech stack
+### Original preregistration
 
-| | |
+The hypotheses, decision rules, sample size and analysis were written down and hashed before the confirmatory run.
+The text between `FROZEN:BEGIN` and `FROZEN:END` in `PREREGISTRATION.md` is hashed together with its configuration
+file using SHA-256, with line endings normalised to LF:
+
+| Files | SHA-256 |
 |:--|:--|
-| **Language** | Python 3.14 |
-| **Numerical computing** | NumPy, SciPy, pandas |
-| **Classical machine learning** | scikit-learn |
-| **Plotting** | matplotlib |
-| **Configuration** | PyYAML |
-| **Testing** | pytest |
-| **Reproducibility** | SHA-256 hashed preregistration, fixed seeds and pinned package versions |
+| `PREREGISTRATION.md` + `config.yaml` | <code>ddbdf2478dbb96b59e30f2d5b565013ffd5882c74e78bd49d4fcb426beffa821</code> |
 
-## Installation
+`python -m grokwatch.cli hash` (from `src/`) recomputes this digest. A full run refuses to start if either file has changed.
+
+## Reproduce
 
 The results were produced with Python 3.14 and the exact versions in `requirements.txt`. A CUDA GPU is strongly recommended: the 285 runs took 18.4 hours of group training time on one RTX 5070 Ti Laptop GPU (`--groups` splits the work across processes). The code runs on a CPU too, much more slowly.
 
 ```bash
-git clone https://github.com/dspraneeth07/grokking-phase-diagram-early-warning.git
-cd grokking-phase-diagram-early-warning
+git clone https://github.com/dspraneeth07/Grokking-Phase-Diagram-Early-Warning.git
+cd Grokking-Phase-Diagram-Early-Warning
 python -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-## Reproducing the results
-
-Every block starts from the repository root. These steps need no energy sensor, no GPU and no new training: the
-analysis is recomputed from the saved records in `results/` and matches the reported numbers exactly.
+Every block starts from the repository root. These steps need no GPU, no download and no new training: the analysis
+is recomputed from the saved records in `results/` and matches the reported numbers exactly.
 
 **1. Run the tests** <sub>(53 tests)</sub>
 
@@ -119,11 +115,10 @@ cd src
 python -m grokwatch.posthoc ../results/gpu-session-1
 ```
 
-## Running the experiment again
+### Running the experiment again
 
 A new run follows the same frozen protocol and decision rules, and refuses to start if the preregistration or its
-configuration has changed. Measured quantities such as energy and timing depend on the machine, so a new run gives new
-values for them.
+configuration has changed.
 
 **Smoke test (a few minutes on a laptop GPU, supports no claim)**
 
@@ -143,10 +138,17 @@ python -m grokwatch.cli figures --out ../results/my-session
 python -m grokwatch.posthoc ../results/my-session
 ```
 
-## Repository structure
+| Output | Reproducible? |
+|:--|:--|
+| Data tables and splits | Exactly: SHA-256 is recorded in `results/data_audit.json` and `results/splits.json` |
+| Intervals and verdicts | Exactly, from the saved per-run results (fixed bootstrap seed) |
+| Accuracies | Identical on the same hardware, library versions and thread count |
+| Timings | Depend on the machine |
+
+## Repository layout
 
 ```
-grokking-phase-diagram-early-warning/
+Grokking-Phase-Diagram-Early-Warning/
 ├── src/                 # source code
 │   └── grokwatch/       # experiment pipeline; `cli.py` is the entry point
 ├── tests/               # unit, numerical and end-to-end tests
@@ -161,27 +163,6 @@ grokking-phase-diagram-early-warning/
 └── LICENSE              # Apache License 2.0
 ```
 
-## Preregistration
-
-The hypotheses, decision rules, sample size and analysis were written down and hashed before the confirmatory run.
-The text between `FROZEN:BEGIN` and `FROZEN:END` in the preregistration is hashed together with its configuration
-file using SHA-256, with line endings normalised to LF:
-
-| Files | SHA-256 |
-|:--|:--|
-| `PREREGISTRATION.md` + `config.yaml` | <code>ddbdf2478dbb96b59e30f2d5b565013ffd5882c74e78bd49d4fcb426beffa821</code> |
-
-Step 2 above recomputes this digest. Every deviation from the protocol is recorded with the session it affected in `results/`.
-
-## Reproducibility
-
-| Output | Reproducible? |
-|:--|:--|
-| Data tables and splits | Exactly: SHA-256 is recorded in `results/data_audit.json` and `results/splits.json` |
-| Intervals and verdicts | Exactly, from the saved per-run results (fixed bootstrap seed) |
-| Accuracies | Identical on the same hardware, library versions and thread count |
-| Timings | Depend on the machine |
-
 ## Researcher
 
 <table>
@@ -193,7 +174,7 @@ Step 2 above recomputes this digest. Every deviation from the protocol is record
 
 **Dhadi Sai Praneeth Reddy**<br>
 B.Tech. student, Department of Computer Science and Engineering<br>
-Vasavi College of Engineering (Autonomous), Hyderabad, India
+Vasavi College of Engineering, Hyderabad, India
 
 Research on the measurement of general intelligence and its physical cost, energy-aware machine learning, agentic and multi-agent AI systems, cognitive security and sovereign language models. Every study is run under a preregistered protocol, and its code, raw measurements and analysis are released in full.
 
@@ -212,7 +193,7 @@ If you use this code or these results, please cite:
   author       = {Dhadi Sai Praneeth Reddy},
   title        = {When Does a Network Grok? A Preregistered Phase Diagram and Early-Warning Evaluation on Modular Arithmetic},
   year         = {2026},
-  howpublished = {\url{https://github.com/dspraneeth07/grokking-phase-diagram-early-warning}},
+  howpublished = {\url{https://github.com/dspraneeth07/Grokking-Phase-Diagram-Early-Warning}},
   note         = {Code, data and preregistration}
 }
 ```
